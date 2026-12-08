@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>はじめてのWebページ</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #1f883d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #9198a1;
+        --accent: #3fb950;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 { font-size: 1.5rem; margin: 0 0 8px; }
+    p { color: var(--muted); margin: 0 0 24px; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.97); }
+    #message {
+      min-height: 1.7em;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    footer { margin-top: 28px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>はじめてのWebページ</h1>
+    <p>GitHub と Claude で作りました。<br>下のボタンを押してみてください。</p>
+    <button id="btn" type="button">今日のひとこと</button>
+    <div id="message" aria-live="polite"></div>
+    <footer>my-first-repo</footer>
+  </main>
+
+  <script>
+    const messages = [
+      "千里の道も一歩から。今日はその一歩目です。",
+      "リポジトリは、作品をしまう本棚です。",
+      "コミットは、日記に日付を書くようなもの。",
+      "わからないことは、そのまま聞けば大丈夫。",
+      "小さく作って、少しずつ育てましょう。"
+    ];
+    let last = -1;
+    document.getElementById("btn").addEventListener("click", () => {
+      let i;
+      do { i = Math.floor(Math.random() * messages.length); } while (i === last);
+      last = i;
+      document.getElementById("message").textContent = messages[i];
+    });
+  </script>
+</body>
+</html>
