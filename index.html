@@ -43,6 +43,13 @@
       text-align: center;
     }
     h1 { font-size: 1.5rem; margin: 0 0 8px; }
+    .photo {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin: 0 0 20px;
+      display: block;
+    }
     p { color: var(--muted); margin: 0 0 24px; }
     button {
       font: inherit;
@@ -67,6 +74,7 @@
 <body>
   <main>
     <h1>はじめてのWebページ</h1>
+    <img class="photo" src="images/dog.jpg" width="1000" height="770" alt="フローリングの上に立つ黒いトイプードル">
     <p>GitHub と Claude で作りました。<br>下のボタンを押してみてください。</p>
     <button id="btn" type="button">今日のひとこと</button>
     <div id="message" aria-live="polite"></div>
